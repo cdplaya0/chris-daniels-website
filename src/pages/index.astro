@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getContent } from '../lib/content.js';
+import { withBase } from '../lib/urls.js';
+const { settings, projects, career } = await getContent();
+const featured = projects.filter((project) => project.featured).slice(0, 2);
+---
+<Layout settings={settings}>
+  <section class="home-intro">
+    <p class="overline">{settings.role}{settings.location && ` · ${settings.location}`}</p>
+    <h1>{settings.name}</h1>
+    <p class="intro-copy">{settings.intro}</p>
+    <div class="hero-actions">
+      <a class="action-link" href={withBase('/contact/')}>Get in touch <span aria-hidden="true">→</span></a>
+      <a class="action-link action-link--secondary" href={withBase('/projects/')}>View projects <span aria-hidden="true">→</span></a>
+      <a class="inline-link" href={withBase('/about/')}>About me</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <h2>Selected projects</h2>
+      <a class="action-link action-link--secondary" href={withBase('/projects/')}>All projects <span aria-hidden="true">→</span></a>
+    </div>
+    {featured.length ? <div class="project-list">{featured.map((project, index) => <ProjectCard project={project} priority={index === 0} />)}</div> : <p class="empty-state">No featured projects yet.</p>}
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <h2>Experience</h2>
+      <a class="action-link action-link--secondary" href={withBase('/career/')}>Full career <span aria-hidden="true">→</span></a>
+    </div>
+    {career.length ? <div class="career-list">{career.slice(0, 3).map((entry) => (
+      <div class="career-row"><span class="career-period">{entry.period}</span><div><h3>{entry.role}</h3><p>{entry.organization}</p></div></div>
+    ))}</div> : <p class="empty-state">No career entries yet.</p>}
+  </section>
+</Layout>

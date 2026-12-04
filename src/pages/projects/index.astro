@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactCallout from '../../components/ContactCallout.astro';
+import { getContent } from '../../lib/content.js';
+const { settings, projects } = await getContent();
+const categories = [...new Set(projects.map((project) => project.category || 'Other'))].sort();
+---
+<Layout settings={settings} title="Projects" description={`Projects by ${settings.name}.`}>
+  <section class="page-intro"><h1>Projects</h1></section>
+  <section class="content-section page-section">
+    <div class="section-heading">
+      <h2>All projects <span class="count">{projects.length}</span></h2>
+      {categories.length > 1 && <label class="project-filter" hidden>Category <select id="category-filter"><option value="">All</option>{categories.map((category) => <option value={category}>{category}</option>)}</select></label>}
+    </div>
+    {projects.length ? <div class="project-list">{projects.map((project, index) => <ProjectCard project={project} priority={index === 0} />)}</div> : <p class="empty-state">No projects yet.</p>}
+    <p class="filter-result" aria-live="polite"></p>
+  </section>
+  <ContactCallout />
+</Layout>
+<script>
+  const filter = document.querySelector('#category-filter');
+  if (filter instanceof HTMLSelectElement) {
+    filter.parentElement.hidden = false;
+    filter.addEventListener('change', () => {
+      const cards = document.querySelectorAll('.project-card');
+      let visible = 0;
+      cards.forEach((card) => {
+        const matches = !filter.value || card.dataset.category === filter.value;
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      document.querySelector('.filter-result').textContent = `Showing ${visible} of ${cards.length} projects.`;
+    });
+  }
+</script>

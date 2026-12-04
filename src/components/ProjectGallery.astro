@@ -1,0 +1,31 @@
+---
+import { responsiveImage, ribbonImage } from '../lib/images.js';
+const { images = [], title, priority = false, sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1120px) calc(100vw - 80px), 1040px' } = Astro.props;
+const ribbonImages = await Promise.all(images.map(ribbonImage));
+---
+{images.length > 0 ? (
+  <div class="project-gallery" role="group" aria-label={`${title} images`}>
+    <div class="gallery-stage">
+      <div class="gallery-track" role="group" tabindex={images.length > 1 ? '0' : undefined} aria-label={`${title} image gallery`} style={images[0].width && images[0].height ? `--gallery-ratio: ${images[0].width} / ${images[0].height}` : undefined}>
+        {images.map((image, index) => {
+          const responsive = responsiveImage(image);
+          return <img src={responsive.src} srcset={responsive.srcset} sizes={responsive.srcset ? sizes : undefined} data-ribbon-src={ribbonImages[index]} alt={image.alt || ''} width={image.width} height={image.height} loading={priority && index === 0 ? 'eager' : 'lazy'} fetchpriority={priority && index === 0 ? 'high' : undefined} />;
+        })}
+      </div>
+    </div>
+    {images.length > 1 && <div class="gallery-controls" hidden>
+      <span class="gallery-count">1 / {images.length}</span>
+      <span class="sr-only gallery-announcement" aria-live="polite" aria-atomic="true"></span>
+      <div>
+        <button type="button" class="gallery-prev" aria-label={`Previous image for ${title}`}>←</button>
+        <button type="button" class="gallery-next" aria-label={`Next image for ${title}`}>→</button>
+      </div>
+    </div>}
+  </div>
+) : <div class="gallery-empty"><span>No images added</span></div>}
+
+<script>
+  import { enhanceRibbonGallery } from '../scripts/ribbon-gallery.js';
+
+  document.querySelectorAll('.project-gallery').forEach(enhanceRibbonGallery);
+</script>

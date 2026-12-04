@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getContent } from '../lib/content.js';
+import { responsiveImage } from '../lib/images.js';
+import { withBase } from '../lib/urls.js';
+const { settings } = await getContent();
+const portrait = settings.portrait?.url && responsiveImage(settings.portrait);
+---
+<Layout settings={settings} title="About" description={`About ${settings.name}.`}>
+  <section class="page-intro"><h1>About</h1></section>
+  <section class:list={['content-section', 'split-content', { 'about-with-photo': settings.portrait?.url }]}>
+    <div class="about-sidebar">
+      {portrait && <img class="about-photo" src={portrait.src} srcset={portrait.srcset} sizes={portrait.srcset ? '(max-width: 340px) calc(100vw - 40px), 300px' : undefined} alt={settings.portrait.alt || ''} width={settings.portrait.width} height={settings.portrait.height} />}
+      <p class="detail-label">{settings.role}{settings.location && ` · ${settings.location}`}</p>
+    </div>
+    <div class="prose"><p>{settings.about || settings.intro}</p><a class="action-link" href={withBase('/contact/')}>Get in touch <span aria-hidden="true">→</span></a></div>
+  </section>
+</Layout>

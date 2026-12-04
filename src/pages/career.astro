@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactCallout from '../components/ContactCallout.astro';
+import { getContent } from '../lib/content.js';
+import { withBase } from '../lib/urls.js';
+const { settings, career, careerOverview } = await getContent();
+const highlights = (careerOverview?.highlights || '').split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+
+function descriptionBlocks(description) {
+  const blocks = [];
+  for (const line of (description || '').split(/\r?\n/)) {
+    const text = line.trim();
+    if (!text) continue;
+    const bullet = text.match(/^(?:[\uF0A7\u2022\u25AA]|\s*[-*])\s*(.+)$/);
+    if (bullet) {
+      if (blocks.at(-1)?.type !== 'list') blocks.push({ type: 'list', items: [] });
+      blocks.at(-1).items.push(bullet[1]);
+    } else {
+      blocks.push({ type: 'paragraph', text });
+    }
+  }
+  return blocks;
+}
+---
+<Layout settings={settings} title="Career" description={`Career and experience of ${settings.name}.`}>
+  <section class="page-intro career-intro"><h1>Career</h1><p>Experience</p></section>
+  {(highlights.length > 0 || careerOverview?.profile) && <section class="career-overview" aria-label="Career overview">
+    {careerOverview?.profile && <div class="career-overview-section">
+      <h2>Profile</h2>
+      <p>{careerOverview.profile}</p>
+    </div>}
+    {highlights.length > 0 && <div class="career-highlights">
+      <h2>Career highlights</h2>
+      <div>
+        <ul role="list">{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+        <a class="action-link highlight-action" href={withBase('/contact/')}>Get in touch <span aria-hidden="true">→</span></a>
+      </div>
+    </div>}
+  </section>}
+  <section class="content-section page-section" aria-label="Career experience">
+    {career.length ? <div class="experience-list">{career.map((entry) => (
+      <article class="experience-entry">
+        <p class="experience-period">{entry.period}</p>
+        <div class="experience-content">
+          <p class="experience-organization">{entry.organization}</p>
+          <h2>{entry.role}</h2>
+          {entry.description && <div class="experience-description">
+            {descriptionBlocks(entry.description).map((block) => block.type === 'list'
+              ? <ul>{block.items.map((item) => <li>{item}</li>)}</ul>
+              : <p>{block.text}</p>)}
+          </div>}
+        </div>
+      </article>
+    ))}</div> : <p class="empty-state">No career entries yet.</p>}
+  </section>
+  <ContactCallout />
+</Layout>

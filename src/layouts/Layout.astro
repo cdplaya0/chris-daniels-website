@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { isSample, safeUrl } from '../lib/content.js';
+import { withBase } from '../lib/urls.js';
+
+const { settings, title, description = settings.intro } = Astro.props;
+const pageTitle = title ? `${title} | ${settings.name}` : `${settings.name} — ${settings.role}`;
+const nav = [
+  { href: withBase('/projects/'), label: 'Projects' },
+  { href: withBase('/career/'), label: 'Career' },
+  { href: withBase('/about/'), label: 'About' },
+  { href: withBase('/contact/'), label: 'Contact' },
+];
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else if (theme !== null) console.warn('Ignoring an invalid saved theme preference.');
+      } catch (error) {
+        console.warn('Could not read the saved theme preference.', error);
+      }
+    </script>
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {isSample && <div class="sample-notice">Sample content · Connect Sanity to add your own.</div>}
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href={withBase('/')} aria-label={`${settings.name}, home`}>{settings.name}</a>
+        <div class="header-controls">
+          <nav class="main-nav" aria-label="Main navigation">
+            {nav.map((item) => (
+              <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+            ))}
+          </nav>
+          <div class="theme-control" hidden>
+            <label for="theme-select">Theme</label>
+            <select id="theme-select">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+            <span class="theme-status" role="status"></span>
+          </div>
+        </div>
+      </header>
+      <main id="main"><slot /></main>
+      <footer class="site-footer">
+        <div class="footer-bottom">
+          <p>© {new Date().getFullYear()} {settings.name}</p>
+          <div class="footer-links">
+            {(settings.links || []).filter((link) => safeUrl(link.url)).map((link) => (
+              <a href={safeUrl(link.url)}>{link.label}</a>
+            ))}
+            <a href={withBase('/contact/')}>Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+<script>
+  const control = document.querySelector('.theme-control');
+  const select = document.querySelector('#theme-select');
+  const status = document.querySelector('.theme-status');
+  if (control instanceof HTMLElement && select instanceof HTMLSelectElement && status instanceof HTMLElement) {
+    const applyTheme = (theme) => {
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      else delete document.documentElement.dataset.theme;
+      select.value = theme === 'light' || theme === 'dark' ? theme : 'system';
+    };
+    applyTheme(document.documentElement.dataset.theme);
+    control.hidden = false;
+    select.addEventListener('change', () => {
+      const theme = select.value;
+      applyTheme(theme);
+      try {
+        if (theme === 'system') localStorage.removeItem('portfolio-theme');
+        else localStorage.setItem('portfolio-theme', theme);
+        status.textContent = '';
+      } catch (error) {
+        console.warn('Could not save the theme preference.', error);
+        status.textContent = 'Your theme preference could not be saved.';
+      }
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'portfolio-theme') {
+        applyTheme(event.newValue);
+        status.textContent = '';
+      }
+    });
+  }
+</script>

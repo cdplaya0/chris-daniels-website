@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import ContactCallout from '../../components/ContactCallout.astro';
+import { getContent, safeUrl } from '../../lib/content.js';
+import { withBase } from '../../lib/urls.js';
+export async function getStaticPaths() {
+  const { settings, projects } = await getContent();
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project, settings } }));
+}
+const { project, settings } = Astro.props;
+const links = (project.links || []).filter((link) => safeUrl(link.url));
+---
+<Layout settings={settings} title={project.title} description={project.summary}>
+  <article class="case-study">
+    <a class="back-link" href={withBase('/projects/')}>← Back to projects</a>
+    <div class="case-header">{project.category && <p class="overline">{project.category}</p>}<h1>{project.title}</h1><p class="case-summary">{project.summary}</p></div>
+    {project.images?.length > 0 && <div class="case-image"><ProjectGallery images={project.images} title={project.title} priority /></div>}
+    <div class="case-body">
+      <aside class="case-details">
+        {project.role && <div><p class="detail-label">Role</p><p>{project.role}</p></div>}
+        {project.year && <div><p class="detail-label">Year</p><p>{project.year}</p></div>}
+        {project.technologies?.length > 0 && <div><p class="detail-label">Tools &amp; skills</p><p>{project.technologies.join(', ')}</p></div>}
+        {links.length > 0 && <div><p class="detail-label">Links</p>{links.map((link) => <p><a class="inline-link" href={safeUrl(link.url)}>{link.label}</a></p>)}</div>}
+      </aside>
+      <div class="case-copy">
+        {project.problem && <section><h2>Challenge</h2><p>{project.problem}</p></section>}
+        {project.approach && <section><h2>Approach</h2><p>{project.approach}</p></section>}
+        {project.outcome && <section><h2>Outcome</h2><p>{project.outcome}</p></section>}
+      </div>
+    </div>
+  </article>
+  <ContactCallout />
+</Layout>

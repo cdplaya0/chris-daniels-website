@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "subframe-motion": {
+      "type": "http",
+      "url": "https://mcp.subframe.com/motion/mcp"
+    }
+  }
+}

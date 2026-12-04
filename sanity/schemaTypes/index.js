@@ -1,0 +1,98 @@
+import { defineField, defineType } from 'sanity';
+
+const link = defineType({
+  name: 'link',
+  title: 'Link',
+  type: 'object',
+  fields: [
+    defineField({ name: 'label', type: 'string', validation: (rule) => rule.required() }),
+    defineField({
+      name: 'url',
+      type: 'url',
+      validation: (rule) => rule.required().uri({ scheme: ['https', 'http', 'mailto'] }),
+    }),
+  ],
+});
+
+const siteSettings = defineType({
+  name: 'siteSettings',
+  title: 'Site settings',
+  type: 'document',
+  fields: [
+    defineField({ name: 'name', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'role', title: 'Role or specialty', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'location', type: 'string' }),
+    defineField({ name: 'intro', title: 'Homepage introduction', type: 'text', rows: 3, validation: (rule) => rule.required() }),
+    defineField({ name: 'about', title: 'About me', type: 'text', rows: 6 }),
+    defineField({
+      name: 'portrait',
+      title: 'About photo',
+      type: 'image',
+      options: { hotspot: true },
+      fields: [defineField({ name: 'alt', title: 'Image description', type: 'string', validation: (rule) => rule.required() })],
+    }),
+    defineField({ name: 'email', type: 'string', validation: (rule) => rule.email() }),
+    defineField({ name: 'links', type: 'array', of: [{ type: 'link' }] }),
+  ],
+});
+
+const project = defineType({
+  name: 'project',
+  title: 'Project',
+  type: 'document',
+  fields: [
+    defineField({ name: 'title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'slug', type: 'slug', options: { source: 'title', maxLength: 96 }, validation: (rule) => rule.required() }),
+    defineField({ name: 'summary', type: 'text', rows: 3, validation: (rule) => rule.required() }),
+    defineField({ name: 'category', title: 'Discipline or category', type: 'string' }),
+    defineField({ name: 'year', type: 'string' }),
+    defineField({ name: 'role', title: 'Your role', type: 'string' }),
+    defineField({ name: 'technologies', type: 'array', of: [{ type: 'string' }] }),
+    defineField({ name: 'image', title: 'Cover image', type: 'image', description: 'Optional. Shown first in the project gallery.', options: { hotspot: true }, fields: [defineField({ name: 'alt', title: 'Image description', type: 'string', validation: (rule) => rule.required() })] }),
+    defineField({
+      name: 'images',
+      title: 'Additional images',
+      type: 'array',
+      description: 'Add images in the order they should appear after the cover.',
+      of: [{
+        type: 'image',
+        options: { hotspot: true },
+        fields: [defineField({ name: 'alt', title: 'Image description', type: 'string', validation: (rule) => rule.required() })],
+      }],
+    }),
+    defineField({ name: 'problem', title: 'The challenge', type: 'text', rows: 5 }),
+    defineField({ name: 'approach', type: 'text', rows: 5 }),
+    defineField({ name: 'outcome', type: 'text', rows: 5 }),
+    defineField({ name: 'links', type: 'array', of: [{ type: 'link' }] }),
+    defineField({ name: 'featured', type: 'boolean', initialValue: false }),
+    defineField({ name: 'order', type: 'number', description: 'Lower numbers appear first.' }),
+  ],
+  preview: { select: { title: 'title', subtitle: 'category', media: 'image' } },
+});
+
+const career = defineType({
+  name: 'career',
+  title: 'Career entry',
+  type: 'document',
+  fields: [
+    defineField({ name: 'role', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'organization', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'period', title: 'Period (e.g. 2022 – Present)', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'description', type: 'text', rows: 4 }),
+    defineField({ name: 'order', type: 'number', description: 'Lower numbers appear first.' }),
+  ],
+  preview: { select: { title: 'role', subtitle: 'organization' } },
+});
+
+const careerOverview = defineType({
+  name: 'careerOverview',
+  title: 'Career overview',
+  type: 'document',
+  fields: [
+    defineField({ name: 'highlights', title: 'Career highlights', type: 'text', rows: 10, description: 'Enter one highlight per line.' }),
+    defineField({ name: 'profile', title: 'Career profile', type: 'text', rows: 10 }),
+  ],
+  preview: { prepare: () => ({ title: 'Career overview' }) },
+});
+
+export const schemaTypes = [link, siteSettings, project, career, careerOverview];

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#d9ddd7"/>
+  <rect x="112" y="82" width="976" height="586" fill="#f7f7f3"/>
+  <rect x="112" y="82" width="976" height="54" fill="#edeee9"/>
+  <circle cx="142" cy="109" r="5" fill="#b9beb6"/>
+  <circle cx="160" cy="109" r="5" fill="#b9beb6"/>
+  <circle cx="178" cy="109" r="5" fill="#b9beb6"/>
+  <text x="164" y="215" fill="#667268" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">SAMPLE IMAGE / 01</text>
+  <text x="164" y="282" fill="#343c36" font-family="Arial, sans-serif" font-size="42">Project overview</text>
+  <text x="164" y="318" fill="#737c73" font-family="Arial, sans-serif" font-size="17">Replace this placeholder with your own image.</text>
+  <rect x="164" y="369" width="425" height="223" fill="#c2ccc0"/>
+  <rect x="611" y="369" width="425" height="103" fill="#e1e6dc"/>
+  <rect x="611" y="489" width="425" height="103" fill="#e9e9e2"/>
+</svg>

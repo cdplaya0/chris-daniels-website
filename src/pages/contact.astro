@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getContent, safeUrl } from '../lib/content.js';
+const { settings } = await getContent();
+const links = (settings.links || []).filter((link) => safeUrl(link.url));
+const emailUrl = settings.email ? safeUrl(`mailto:${settings.email}`) : undefined;
+---
+<Layout settings={settings} title="Contact" description={`Get in touch with ${settings.name}.`}>
+  <section class="page-intro"><h1>Contact</h1></section>
+  <section class="content-section split-content"><p class="detail-label">Get in touch</p><div class="prose">
+    {emailUrl ? <><p class="contact-email">{settings.email}</p><p><a class="action-link" href={emailUrl}>Email {settings.name} <span aria-hidden="true">→</span></a></p></> : <p>Contact details will be added soon.</p>}
+    {links.length > 0 && <ul class="contact-links">{links.map((link) => <li><a class="inline-link" href={safeUrl(link.url)}>{link.label}</a></li>)}</ul>}
+  </div></section>
+</Layout>
