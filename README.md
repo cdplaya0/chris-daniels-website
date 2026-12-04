@@ -44,3 +44,14 @@ Review image descriptions and link labels when publishing content. Before deploy
 Sanity raster images are served in responsive sizes and modern formats when supported. Run Lighthouse on representative pages after changes, then check real-user Core Web Vitals after deployment: at the 75th percentile, LCP should be at most 2.5 seconds, INP at most 200 milliseconds, and CLS at most 0.1. Lighthouse lab results do not establish a field-data pass.
 
 Run the image URL tests with `node --test tests/images.test.js`.
+
+## GitHub Pages deployment
+
+The `main` branch deploys to GitHub Pages through `.github/workflows/deploy-pages.yml`. The current project URL is `https://cdplaya0.github.io/chris-daniels-website/`, and the Astro base path is configured for that URL.
+
+To publish under a custom domain, set the domain in the GitHub Pages settings and update `site` and `base` in `astro.config.mjs`:
+
+- Custom-domain root: set `site: 'https://your-domain.com/'` and `base: '/'`.
+- Repository subpath: keep the current `base: '/chris-daniels-website/'` value.
+
+Sanity project and dataset values are public build configuration in the workflow. Add future secrets only if the site starts using private datasets or server-side write operations.
