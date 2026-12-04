@@ -36,7 +36,9 @@ const current = Astro.url.pathname;
     {isSample && <div class="sample-notice">Sample content · Connect Sanity to add your own.</div>}
     <div class="site-shell">
       <header class="site-header">
-        <a class="wordmark" href={withBase('/')} aria-label={`${settings.name}, home`}>{settings.name}</a>
+        <a class="wordmark" href={withBase('/')} aria-label={`${settings.name}, home`}>
+          <span aria-hidden="true">CD</span>
+        </a>
         <div class="header-controls">
           <nav class="main-nav" aria-label="Main navigation">
             {nav.map((item) => (
