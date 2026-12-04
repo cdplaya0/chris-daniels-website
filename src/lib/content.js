@@ -15,7 +15,7 @@ const sample = {
       summary: 'Replace this with a short description of your project.',
       category: 'Example category',
       year: 'Year',
-      role: 'Your role',
+      role: "Hi, I'm",
       technologies: ['Your skills', 'Your tools'],
       images: [
         { url: '/images/sample-overview.svg', alt: 'Sample project overview placeholder', width: 1200, height: 750 },
