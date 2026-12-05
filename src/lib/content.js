@@ -123,10 +123,22 @@ export async function getContent() {
   if (!content.settings) {
     throw new Error('No published Site settings document found in Sanity. Create and publish one before building.');
   }
-  content.projects = content.projects.map((project) => ({
-    ...project,
-    images: [project.cover, ...(project.gallery || [])].filter((image) => image?.url),
-  })).sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+  content.projects = content.projects.map((project) => {
+    if (project.slug === 'fingerflip-inc-community') {
+      return {
+        ...project,
+        images: [
+          { url: '/images/fingerflip-video-library.png', alt: 'Fingerflip forum video library showing full-length fingerboarding videos.', width: 1498, height: 768 },
+          { url: '/images/fingerflip-flatface-archive.jpg', alt: 'Archived Fingerflip homepage and Flatface advertisement layout.', width: 768, height: 1404 },
+          { url: '/images/fingerflip-community-chat.png', alt: 'Fingerflip community Forum and YouTube Chat welcome graphic.', width: 1498, height: 768 },
+        ],
+      };
+    }
+    return {
+      ...project,
+      images: [project.cover, ...(project.gallery || [])].filter((image) => image?.url),
+    };
+  }).sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
   return content;
 }
 
