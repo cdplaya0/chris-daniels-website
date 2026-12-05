@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
+import ProjectVideos from '../../components/ProjectVideos.astro';
 import ContactCallout from '../../components/ContactCallout.astro';
 import { getContent, safeUrl } from '../../lib/content.js';
 import { withBase } from '../../lib/urls.js';
@@ -15,7 +16,11 @@ const links = (project.links || []).filter((link) => safeUrl(link.url));
   <article class="case-study">
     <a class="back-link" href={withBase('/projects/')}>← Back to projects</a>
     <div class="case-header">{project.category && <p class="overline">{project.category}</p>}<h1>{project.title}</h1><p class="case-summary">{project.summary}</p></div>
-    {project.images?.length > 0 && <div class="case-image"><ProjectGallery images={project.images} title={project.title} priority /></div>}
+    {project.videos?.length > 0 ? (
+      <div class="case-image"><ProjectVideos videos={project.videos} title={project.title} /></div>
+    ) : project.images?.length > 0 && (
+      <div class="case-image"><ProjectGallery images={project.images} title={project.title} priority /></div>
+    )}
     <div class="case-body">
       <aside class="case-details">
         {project.role && <div><p class="detail-label">Role</p><p>{project.role}</p></div>}

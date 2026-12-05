@@ -1,0 +1,56 @@
+---
+const { videos = [], title, limit } = Astro.props;
+const visibleVideos = limit ? videos.slice(0, limit) : videos;
+
+function youtubeId(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'youtu.be') return parsed.pathname.slice(1).split('/')[0];
+    if (parsed.hostname.endsWith('youtube.com')) {
+      if (parsed.pathname.startsWith('/embed/')) return parsed.pathname.split('/')[2];
+      return parsed.searchParams.get('v');
+    }
+  } catch {}
+  return null;
+}
+---
+{visibleVideos.length > 0 && (
+  <div class:list={['project-videos', { 'project-videos--card': Boolean(limit) }]} aria-label={`${title} videos`}>
+    {visibleVideos.map((video) => {
+      const id = youtubeId(video.url);
+      if (!id) return null;
+      return (
+        <div class="project-video" data-video-id={id}>
+          <button type="button" class="project-video-lite" aria-label={`Play ${video.title || title} on YouTube`}>
+            <img
+              src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+              alt=""
+              width="480"
+              height="360"
+              loading={limit ? 'eager' : 'lazy'}
+            />
+            <span class="project-video-play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+      );
+    })}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll('.project-video-lite').forEach((button) => {
+    button.addEventListener('click', () => {
+      const container = button.closest('.project-video');
+      const videoId = container?.dataset.videoId;
+      if (!videoId) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      const title = container.closest('.project-video')?.querySelector('.project-video-lite')?.getAttribute('aria-label');
+      iframe.title = title?.replace(/^Play\s/, '').replace(/\s+on YouTube$/, '') || 'YouTube video';
+      iframe.loading = 'lazy';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      container.replaceChildren(iframe);
+    });
+  });
+</script>

@@ -1,10 +1,15 @@
 ---
 import ProjectGallery from './ProjectGallery.astro';
+import ProjectVideos from './ProjectVideos.astro';
 import { withBase } from '../lib/urls.js';
 const { project, priority = false } = Astro.props;
 ---
 <article class="project-card" data-category={project.category || 'Other'}>
-  <ProjectGallery images={project.images} title={project.title} priority={priority} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1120px) calc(58.33vw - 71.16px), 582px" />
+  {project.videos?.length ? (
+    <ProjectVideos videos={project.videos} title={project.title} limit={1} />
+  ) : (
+    <ProjectGallery images={project.images} title={project.title} priority={priority} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1120px) calc(58.33vw - 71.16px), 582px" />
+  )}
   <div class="project-content">
     <div class="project-meta">{project.category && <span>{project.category}</span>}{project.year && <span>{project.year}</span>}</div>
     <h3><a href={withBase(`/projects/${encodeURIComponent(project.slug)}/`)}>{project.title}</a></h3>

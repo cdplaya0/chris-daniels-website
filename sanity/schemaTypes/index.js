@@ -60,6 +60,28 @@ const project = defineType({
         fields: [defineField({ name: 'alt', title: 'Image description', type: 'string', validation: (rule) => rule.required() })],
       }],
     }),
+    defineField({
+      name: 'videos',
+      title: 'YouTube videos',
+      type: 'array',
+      description: 'Add up to 3 YouTube videos. The first video is also used on the project card.',
+      validation: (rule) => rule.max(3),
+      of: [{
+        type: 'object',
+        name: 'youtubeVideo',
+        title: 'YouTube video',
+        fields: [
+          defineField({ name: 'title', type: 'string', validation: (rule) => rule.required() }),
+          defineField({
+            name: 'url',
+            title: 'YouTube URL',
+            type: 'url',
+            validation: (rule) => rule.required().uri({ scheme: ['https', 'http'] }),
+          }),
+        ],
+        preview: { select: { title: 'title', subtitle: 'url' } },
+      }],
+    }),
     defineField({ name: 'problem', title: 'The challenge', type: 'text', rows: 5 }),
     defineField({ name: 'approach', type: 'text', rows: 5 }),
     defineField({ name: 'outcome', type: 'text', rows: 5 }),
