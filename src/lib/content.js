@@ -125,12 +125,13 @@ export async function getContent() {
   }
   content.projects = content.projects.map((project) => {
     if (project.slug === 'fingerflip-inc-community') {
+      const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
       return {
         ...project,
         images: [
-          { url: '/images/fingerflip-video-library.png', alt: 'Fingerflip forum video library showing full-length fingerboarding videos.', width: 1498, height: 768 },
-          { url: '/images/fingerflip-flatface-archive.jpg', alt: 'Archived Fingerflip homepage and Flatface advertisement layout.', width: 768, height: 1404 },
-          { url: '/images/fingerflip-community-chat.png', alt: 'Fingerflip community Forum and YouTube Chat welcome graphic.', width: 1498, height: 768 },
+          { url: `${base}/images/fingerflip-video-library.png`, alt: 'Fingerflip forum video library showing full-length fingerboarding videos.', width: 1498, height: 768 },
+          { url: `${base}/images/fingerflip-flatface-archive.jpg`, alt: 'Archived Fingerflip homepage and Flatface advertisement layout.', width: 768, height: 1404 },
+          { url: `${base}/images/fingerflip-community-chat.png`, alt: 'Fingerflip community Forum and YouTube Chat welcome graphic.', width: 1498, height: 768 },
         ],
       };
     }
