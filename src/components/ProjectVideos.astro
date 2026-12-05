@@ -15,42 +15,113 @@ function youtubeId(url) {
 }
 ---
 {visibleVideos.length > 0 && (
-  <div class:list={['project-videos', { 'project-videos--card': Boolean(limit) }]} aria-label={`${title} videos`}>
-    {visibleVideos.map((video) => {
-      const id = youtubeId(video.url);
-      if (!id) return null;
-      return (
-        <div class="project-video" data-video-id={id}>
-          <button type="button" class="project-video-lite" aria-label={`Play ${video.title || title} on YouTube`}>
-            <img
-              src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-              alt=""
-              width="480"
-              height="360"
-              loading={limit ? 'eager' : 'lazy'}
-            />
-            <span class="project-video-play" aria-hidden="true">▶</span>
-          </button>
+  <div class:list={['project-videos', { 'project-videos--card': Boolean(limit) }]} role="region" aria-label={`${title} videos`}>
+    <div class="project-video-track" tabindex={visibleVideos.length > 1 && !limit ? '0' : undefined}>
+      {visibleVideos.map((video, index) => {
+        const id = youtubeId(video.url);
+        if (!id) return null;
+        return (
+          <div class="project-video" data-video-id={id} aria-hidden={index === 0 ? 'false' : 'true'}>
+            <button type="button" class="project-video-lite" aria-label={`Play ${video.title || title} on YouTube`}>
+              <img
+                src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+                alt=""
+                width="480"
+                height="360"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+              <span class="project-video-play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+        );
+      })}
+    </div>
+    {!limit && visibleVideos.length > 1 && (
+      <div class="project-video-controls">
+        <span class="project-video-count">1 / {visibleVideos.length}</span>
+        <span class="sr-only project-video-announcement" aria-live="polite" aria-atomic="true"></span>
+        <div>
+          <button type="button" class="project-video-prev" aria-label={`Previous video for ${title}`} aria-disabled="true">←</button>
+          <button type="button" class="project-video-next" aria-label={`Next video for ${title}`} aria-disabled="false">→</button>
         </div>
-      );
-    })}
+      </div>
+    )}
   </div>
 )}
 
 <script>
-  document.querySelectorAll('.project-video-lite').forEach((button) => {
-    button.addEventListener('click', () => {
-      const container = button.closest('.project-video');
-      const videoId = container?.dataset.videoId;
-      if (!videoId) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
-      const title = container.closest('.project-video')?.querySelector('.project-video-lite')?.getAttribute('aria-label');
-      iframe.title = title?.replace(/^Play\s/, '').replace(/\s+on YouTube$/, '') || 'YouTube video';
-      iframe.loading = 'lazy';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      container.replaceChildren(iframe);
+  document.querySelectorAll('.project-videos').forEach((gallery) => {
+    const track = gallery.querySelector('.project-video-track');
+    const controls = gallery.querySelector('.project-video-controls');
+    const slides = [...gallery.querySelectorAll('.project-video')];
+    let current = 0;
+
+    const render = (announce = false) => {
+      slides.forEach((slide, index) => slide.setAttribute('aria-hidden', String(index !== current)));
+      if (!track) return;
+      track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' });
+      if (!controls) return;
+      const count = controls.querySelector('.project-video-count');
+      const previous = controls.querySelector('.project-video-prev');
+      const next = controls.querySelector('.project-video-next');
+      const announcement = controls.querySelector('.project-video-announcement');
+      if (count) count.textContent = `${current + 1} / ${slides.length}`;
+      if (previous) previous.setAttribute('aria-disabled', String(current === 0));
+      if (next) next.setAttribute('aria-disabled', String(current >= slides.length - 1));
+      if (announce && announcement) {
+        const button = slides[current]?.querySelector('.project-video-lite');
+        announcement.textContent = `Video ${current + 1} of ${slides.length}: ${button?.getAttribute('aria-label')?.replace(/^Play\s/, '').replace(/\s+on YouTube$/, '') || ''}`;
+      }
+    };
+
+    if (track && slides.length > 1) {
+      controls?.querySelector('.project-video-prev')?.addEventListener('click', () => {
+        if (current > 0) {
+          current -= 1;
+          render(true);
+        }
+      });
+      controls?.querySelector('.project-video-next')?.addEventListener('click', () => {
+        if (current < slides.length - 1) {
+          current += 1;
+          render(true);
+        }
+      });
+      track.addEventListener('scroll', () => {
+        if (!track.clientWidth) return;
+        const target = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        if (target !== current) {
+          current = target;
+          render(true);
+        }
+      }, { passive: true });
+      track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' && current > 0) {
+          current -= 1;
+          render(true);
+        } else if (event.key === 'ArrowRight' && current < slides.length - 1) {
+          current += 1;
+          render(true);
+        }
+      });
+    }
+
+    gallery.querySelectorAll('.project-video-lite').forEach((button) => {
+      button.addEventListener('click', () => {
+        const container = button.closest('.project-video');
+        const videoId = container?.dataset.videoId;
+        if (!videoId) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+        const label = button.getAttribute('aria-label');
+        iframe.title = label?.replace(/^Play\s/, '').replace(/\s+on YouTube$/, '') || 'YouTube video';
+        iframe.loading = 'lazy';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        container.replaceChildren(iframe);
+      });
     });
+
+    render();
   });
 </script>

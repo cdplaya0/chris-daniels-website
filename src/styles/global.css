@@ -140,12 +140,21 @@ h1 { font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: -.025e
 .gallery-empty { display: grid; place-items: center; aspect-ratio: 16 / 10; color: var(--muted); font-size: 13px; }
 .project-videos { display: grid; gap: 18px; min-width: 0; }
 .project-videos--card { grid-template-columns: 1fr; }
+.project-video-track { display: flex; aspect-ratio: 16 / 9; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.project-video-track::-webkit-scrollbar { display: none; }
+.project-video-track:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .project-video { aspect-ratio: 16 / 9; min-width: 0; overflow: hidden; background: var(--gallery-background); }
+.project-video-track .project-video { flex: 0 0 100%; scroll-snap-align: start; }
 .project-video iframe, .project-video-lite, .project-video-lite img { display: block; width: 100%; height: 100%; border: 0; }
 .project-video-lite { position: relative; padding: 0; background: var(--gallery-background); color: var(--text); cursor: pointer; }
 .project-video-lite img { object-fit: cover; }
 .project-video-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 44px; transform: translate(-50%, -50%); border-radius: 8px; background: #d32f2f; color: #fff; font-size: 20px; box-shadow: 0 4px 16px rgb(0 0 0 / 25%); }
 .project-video-lite:hover .project-video-play { background: #b71c1c; }
+.project-video-controls { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: 10px; }
+.project-video-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.project-video-controls button { width: 44px; height: 44px; margin-left: 6px; border: 1px solid var(--line); background: var(--gallery-controls); color: var(--text); cursor: pointer; font-size: 17px; }
+.project-video-controls button:hover:not([aria-disabled="true"]) { background: var(--gallery-hover); }
+.project-video-controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .career-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 25px 0; border-bottom: 1px solid var(--line); }
 .career-period, .career-row p { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .career-row h3 + p { margin-top: 6px; }
