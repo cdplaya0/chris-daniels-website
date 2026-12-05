@@ -3,7 +3,7 @@ import { responsiveImage, ribbonImage } from '../lib/images.js';
 import { withBase } from '../lib/urls.js';
 const { images = [], title, priority = false, sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1120px) calc(100vw - 80px), 1040px' } = Astro.props;
 const ribbonImages = await Promise.all(images.map(ribbonImage));
-const eagerGallery = images.every((image) => image.url?.startsWith('/images/fingerflip'));
+const eagerGallery = images.every((image) => image.url?.includes('/images/fingerflip'));
 ---
 {images.length > 0 ? (
   <div class="project-gallery" role="group" aria-label={`${title} images`}>
