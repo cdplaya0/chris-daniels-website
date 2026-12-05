@@ -42,6 +42,7 @@ export function enhanceRibbonGallery(gallery) {
   const canvas = document.createElement('canvas');
   canvas.className = 'gallery-webgl';
   canvas.setAttribute('aria-hidden', 'true');
+  canvas.hidden = true;
   stage.prepend(canvas);
 
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -195,6 +196,7 @@ export function enhanceRibbonGallery(gallery) {
           loaded.add(index);
           if (loaded.size === slides.length) {
             ready = true;
+            canvas.hidden = false;
             stage.classList.add('is-webgl-ready');
             track.tabIndex = -1;
             resize();
