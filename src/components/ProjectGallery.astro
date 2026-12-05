@@ -3,6 +3,7 @@ import { responsiveImage, ribbonImage } from '../lib/images.js';
 import { withBase } from '../lib/urls.js';
 const { images = [], title, priority = false, sizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1120px) calc(100vw - 80px), 1040px' } = Astro.props;
 const ribbonImages = await Promise.all(images.map(ribbonImage));
+const eagerGallery = images.every((image) => image.url?.startsWith('/images/fingerflip'));
 ---
 {images.length > 0 ? (
   <div class="project-gallery" role="group" aria-label={`${title} images`}>
@@ -10,7 +11,7 @@ const ribbonImages = await Promise.all(images.map(ribbonImage));
       <div class="gallery-track" role="group" tabindex={images.length > 1 ? '0' : undefined} aria-label={`${title} image gallery`} style={images[0].width && images[0].height ? `--gallery-ratio: ${images[0].width} / ${images[0].height}` : undefined}>
         {images.map((image, index) => {
           const responsive = responsiveImage(image);
-          return <img src={responsive.src} srcset={responsive.srcset} sizes={responsive.srcset ? sizes : undefined} data-ribbon-src={ribbonImages[index] ? withBase(ribbonImages[index]) : ''} alt={image.alt || ''} width={image.width} height={image.height} loading={priority && index === 0 ? 'eager' : 'lazy'} fetchpriority={priority && index === 0 ? 'high' : undefined} />;
+          return <img src={responsive.src} srcset={responsive.srcset} sizes={responsive.srcset ? sizes : undefined} data-ribbon-src={ribbonImages[index] ? withBase(ribbonImages[index]) : ''} alt={image.alt || ''} width={image.width} height={image.height} loading={eagerGallery || (priority && index === 0) ? 'eager' : 'lazy'} fetchpriority={priority && index === 0 ? 'high' : undefined} />;
         })}
       </div>
     </div>
