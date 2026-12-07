@@ -4,7 +4,7 @@ const sample = {
   settings: {
     name: 'Chris Daniels',
     role: 'Digital Experience and Website Product Lead',
-    intro: 'I lead digital experiences across strategy, website development, performance, accessibility, analytics and conversion.',
+    intro: 'Creating accessible, secure, and fast digital experiences that stay true to the brand and improve conversion.',
     about: 'I work at the intersection of marketing strategy and hands-on web delivery. My experience includes owning a major beverage brand website, improving technical and accessibility outcomes, and connecting website, campaign and CRM performance.',
     links: [],
   },

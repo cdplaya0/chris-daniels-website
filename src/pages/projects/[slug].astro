@@ -11,8 +11,22 @@ export async function getStaticPaths() {
 }
 const { project, settings } = Astro.props;
 const links = (project.links || []).filter((link) => safeUrl(link.url));
+const projectUrl = `https://cdplaya0.github.io${withBase(`/projects/${encodeURIComponent(project.slug)}/`)}`;
+const structuredData = {
+  '@type': 'CreativeWork',
+  '@id': `${projectUrl}#work`,
+  name: project.title,
+  headline: project.title,
+  description: project.summary,
+  url: projectUrl,
+  inLanguage: 'en-US',
+  author: { '@id': 'https://cdplaya0.github.io/chris-daniels-website/#person' },
+  creator: { '@id': 'https://cdplaya0.github.io/chris-daniels-website/#person' },
+  keywords: project.technologies?.join(', '),
+  about: project.problem,
+};
 ---
-<Layout settings={settings} title={project.title} description={project.summary}>
+<Layout settings={settings} title={project.title} description={project.summary} image={project.images?.[0]} structuredData={structuredData}>
   <article class="case-study">
     <a class="back-link" href={withBase('/projects/')}>← Back to projects</a>
     <div class="case-header">{project.category && <p class="overline">{project.category}</p>}<h1>{project.title}</h1><p class="case-summary">{project.summary}</p></div>

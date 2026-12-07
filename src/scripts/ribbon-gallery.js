@@ -96,7 +96,6 @@ export function enhanceRibbonGallery(gallery) {
     cancelAnimationFrame(request);
     stage.classList.remove('is-webgl-ready');
     canvas.hidden = true;
-    track.removeAttribute('tabindex');
     setStaticState(current);
   };
 
@@ -198,7 +197,7 @@ export function enhanceRibbonGallery(gallery) {
             ready = true;
             canvas.hidden = false;
             stage.classList.add('is-webgl-ready');
-            track.tabIndex = -1;
+            track.tabIndex = 0;
             resize();
           }
         } catch {
@@ -258,6 +257,15 @@ export function enhanceRibbonGallery(gallery) {
 
   previous.addEventListener('click', (event) => transition(current - 1, event.detail === 0));
   next.addEventListener('click', (event) => transition(current + 1, event.detail === 0));
+  track.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      transition(current - 1, true);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      transition(current + 1, true);
+    }
+  });
   track.addEventListener('scroll', () => {
     if (ready && !failed) return;
     const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
