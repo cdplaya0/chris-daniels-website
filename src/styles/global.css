@@ -442,7 +442,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
     "heading portrait"
     "copy portrait";
   column-gap: clamp(32px, 7vw, 84px);
-  row-gap: 48px;
+  row-gap: 18px;
   padding: 72px 0 112px;
 }
 .about-heading { grid-area: heading; align-self: end; }
@@ -455,7 +455,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 }
 .about-title {
   position: relative;
-  min-height: 2.25em;
+  min-height: 1.82em;
 }
 .about-title-set {
   position: absolute;
