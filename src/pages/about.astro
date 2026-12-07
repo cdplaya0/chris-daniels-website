@@ -15,7 +15,7 @@ const aboutTitles = (settings.aboutTitles?.length ? settings.aboutTitles : [
       <p class="detail-label">{settings.name}{settings.location && ` — ${settings.location}`}</p>
       <h1 class="about-title" aria-label={aboutTitles.map((title) => `${title.line1} ${title.line2}`).join(', ')} aria-live="polite" aria-atomic="true">
         {aboutTitles.map((title, index) => (
-          <span class:list={['about-title-set', { 'is-active': index === 0 }]} data-title-index={index} data-title-label={`${title.line1} ${title.line2}`} aria-hidden={index !== 0 ? 'true' : undefined}>
+          <span class:list={['about-title-set', { 'is-active': index === 0 }, { 'about-title-set--compact': title.line1.length >= 10 || title.line2.length >= 10 }]} data-title-index={index} data-title-label={`${title.line1} ${title.line2}`} aria-hidden={index !== 0 ? 'true' : undefined}>
             <span class="about-title-line">
               {title.line1}
             </span>

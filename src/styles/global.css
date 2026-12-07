@@ -459,9 +459,13 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 }
 .about-title-set {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto 0;
+  width: 100%;
+  max-width: 100%;
   display: grid;
   align-content: start;
+  overflow: hidden;
+  padding-bottom: .12em;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -471,6 +475,9 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+}
+.about-title-set--compact {
+  font-size: .82em;
 }
 .about-title-line {
   display: block;
@@ -496,7 +503,6 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   from { transform: translateY(0); clip-path: inset(0 0 0 0); opacity: 1; }
   to { transform: translateY(-28px); clip-path: inset(0 0 100% 0); opacity: 0; }
 }
-.about-heading h1 span:last-child { margin-left: clamp(20px, 8vw, 110px); }
 .about-portrait { grid-area: portrait; align-self: start; }
 .about-portrait img {
   width: 100%;
