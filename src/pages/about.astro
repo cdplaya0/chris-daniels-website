@@ -5,12 +5,26 @@ import { responsiveImage } from '../lib/images.js';
 import { withBase } from '../lib/urls.js';
 const { settings } = await getContent();
 const portrait = settings.portrait?.url && responsiveImage(settings.portrait);
+const aboutTitles = (settings.aboutTitles?.length ? settings.aboutTitles : [
+  { line1: 'Digital', line2: 'Experience' },
+]).filter((title) => title.line1 && title.line2);
 ---
 <Layout settings={settings} title="About" description={`About ${settings.name}.`}>
   <section class="about-hero" aria-label={`About ${settings.name}`}>
     <div class="about-heading">
       <p class="detail-label">{settings.name}{settings.location && ` — ${settings.location}`}</p>
-      <h1><span>Digital</span><span>Experience</span></h1>
+      <h1 class="about-title" aria-label={aboutTitles.map((title) => `${title.line1} ${title.line2}`).join(', ')} aria-live="polite" aria-atomic="true">
+        {aboutTitles.map((title, index) => (
+          <span class:list={['about-title-set', { 'is-active': index === 0 }]} data-title-index={index} data-title-label={`${title.line1} ${title.line2}`} aria-hidden={index !== 0 ? 'true' : undefined}>
+            <span class="about-title-line">
+              {title.line1}
+            </span>
+            <span class="about-title-line about-title-line--offset">
+              {title.line2}
+            </span>
+          </span>
+        ))}
+      </h1>
     </div>
     {portrait && (
       <div class="about-portrait">
@@ -23,3 +37,39 @@ const portrait = settings.portrait?.url && responsiveImage(settings.portrait);
     </div>
   </section>
 </Layout>
+<script>
+  const title = document.querySelector('.about-title');
+  if (title instanceof HTMLElement) {
+    const sets = [...title.querySelectorAll('.about-title-set')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (sets.length > 1 && !reducedMotion.matches) {
+      let activeIndex = 0;
+      let timer = 0;
+
+      const cycle = () => {
+        const current = sets[activeIndex];
+        const nextIndex = (activeIndex + 1) % sets.length;
+        const next = sets[nextIndex];
+
+        current.classList.add('is-leaving');
+        current.setAttribute('aria-hidden', 'true');
+
+        window.setTimeout(() => {
+          current.classList.remove('is-active', 'is-leaving');
+          next.classList.add('is-active', 'is-entering');
+          next.removeAttribute('aria-hidden');
+          title.setAttribute('aria-label', next.dataset.titleLabel || '');
+          window.setTimeout(() => next.classList.remove('is-entering'), 900);
+          activeIndex = nextIndex;
+        }, 420);
+      };
+
+      timer = window.setInterval(cycle, 3200);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) window.clearInterval(timer);
+        else timer = window.setInterval(cycle, 3200);
+      });
+    }
+  }
+</script>

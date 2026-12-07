@@ -449,9 +449,50 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 .about-heading h1 {
   display: grid;
   margin-top: 18px;
-  font-size: clamp(58px, 7.2vw, 104px);
+  font-size: clamp(52px, 6.2vw, 88px);
   letter-spacing: -.08em;
   line-height: .82;
+}
+.about-title {
+  position: relative;
+  min-height: 2.05em;
+}
+.about-title-set {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.about-title-set.is-active {
+  position: relative;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.about-title-line {
+  display: block;
+  height: .92em;
+  overflow: hidden;
+}
+.about-title-line--offset {
+  margin-left: clamp(12px, 5vw, 72px);
+}
+.about-title-set.is-entering {
+  animation: title-set-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.about-title-set.is-leaving {
+  animation: title-set-out 360ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+@keyframes title-set-in {
+  from { transform: translateY(28px); clip-path: inset(100% 0 0 0); opacity: 0; }
+  to { transform: translateY(0); clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes title-set-out {
+  from { transform: translateY(0); clip-path: inset(0 0 0 0); opacity: 1; }
+  to { transform: translateY(-28px); clip-path: inset(0 0 100% 0); opacity: 0; }
 }
 .about-heading h1 span:last-child { margin-left: clamp(20px, 8vw, 110px); }
 .about-portrait { grid-area: portrait; align-self: start; }
@@ -565,6 +606,10 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   }
   .action-link {
     transform: none;
+  }
+  .about-title-set.is-entering,
+  .about-title-set.is-leaving {
+    animation: none;
   }
 }
 

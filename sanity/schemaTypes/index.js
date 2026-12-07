@@ -25,6 +25,26 @@ const siteSettings = defineType({
     defineField({ name: 'intro', title: 'Homepage introduction', type: 'text', rows: 3, validation: (rule) => rule.required() }),
     defineField({ name: 'about', title: 'About me', type: 'text', rows: 6 }),
     defineField({
+      name: 'aboutTitles',
+      title: 'About page rotating titles',
+      type: 'array',
+      description: 'Optional two-line titles shown in sequence on the About page.',
+      validation: (rule) => rule.max(8),
+      of: [{
+        type: 'object',
+        name: 'aboutTitle',
+        title: 'Title',
+        fields: [
+          defineField({ name: 'line1', title: 'First line', type: 'string', validation: (rule) => rule.required().max(40) }),
+          defineField({ name: 'line2', title: 'Second line', type: 'string', validation: (rule) => rule.required().max(40) }),
+        ],
+        preview: {
+          select: { line1: 'line1', line2: 'line2' },
+          prepare: ({ line1, line2 }) => ({ title: `${line1 || ''} ${line2 || ''}` }),
+        },
+      }],
+    }),
+    defineField({
       name: 'portrait',
       title: 'About photo',
       type: 'image',

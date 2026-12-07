@@ -6,6 +6,9 @@ const sample = {
     role: 'Digital Experience and Website Product Lead',
     intro: 'Creating accessible, secure, and fast digital experiences that stay true to the brand and improve conversion.',
     about: 'I work at the intersection of marketing strategy and hands-on web delivery. My experience includes owning a major beverage brand website, improving technical and accessibility outcomes, and connecting website, campaign and CRM performance.',
+    aboutTitles: [
+      { line1: 'Digital', line2: 'Experience' },
+    ],
     links: [],
   },
   projects: [
@@ -103,6 +106,7 @@ export async function getContent() {
   const content = await client.fetch(`{
     "settings": *[_type == "siteSettings"] | order(_createdAt asc)[0] {
       name, role, location, intro, about, email, links,
+      aboutTitles[] { line1, line2 },
       "portrait": portrait { "url": asset->url, alt, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height }
     },
     "projects": *[_type == "project" && defined(slug.current)] | order(coalesce(order, 9999) asc, _createdAt desc) {
