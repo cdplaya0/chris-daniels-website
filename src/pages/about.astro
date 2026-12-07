@@ -7,12 +7,19 @@ const { settings } = await getContent();
 const portrait = settings.portrait?.url && responsiveImage(settings.portrait);
 ---
 <Layout settings={settings} title="About" description={`About ${settings.name}.`}>
-  <section class="page-intro"><h1>About</h1></section>
-  <section class:list={['content-section', 'split-content', { 'about-with-photo': settings.portrait?.url }]}>
-    <div class="about-sidebar">
-      {portrait && <img class="about-photo" src={portrait.src} srcset={portrait.srcset} sizes={portrait.srcset ? '(max-width: 340px) calc(100vw - 40px), 300px' : undefined} alt={settings.portrait.alt || ''} width={settings.portrait.width} height={settings.portrait.height} />}
-      <p class="detail-label">{settings.role}{settings.location && ` · ${settings.location}`}</p>
+  <section class="about-hero" aria-label={`About ${settings.name}`}>
+    <div class="about-heading">
+      <p class="detail-label">{settings.name}{settings.location && ` — ${settings.location}`}</p>
+      <h1><span>Digital</span><span>Experience</span></h1>
     </div>
-    <div class="prose"><p>{settings.about || settings.intro}</p><a class="action-link" href={withBase('/contact/')}>Get in touch <span aria-hidden="true">→</span></a></div>
+    {portrait && (
+      <div class="about-portrait">
+        <img src={portrait.src} srcset={portrait.srcset} sizes={portrait.srcset ? '(max-width: 700px) calc(100vw - 40px), 42vw' : undefined} alt={settings.portrait.alt || ''} width={settings.portrait.width} height={settings.portrait.height} />
+      </div>
+    )}
+    <div class="about-copy">
+      <p class="about-lede">I build digital experiences that are useful, accessible and distinctly human.</p>
+      <div class="prose"><p>{settings.about || settings.intro}</p><a class="action-link" href={withBase('/contact/')}>Get in touch <span aria-hidden="true">→</span></a></div>
+    </div>
   </section>
 </Layout>

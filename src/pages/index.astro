@@ -9,7 +9,10 @@ const featured = projects.filter((project) => project.featured).slice(0, 2);
 <Layout settings={settings}>
   <section class="home-intro">
     <p class="overline">{settings.role}{settings.location && ` · ${settings.location}`}</p>
-    <h1>{settings.name}</h1>
+    <div class="hero-name-row">
+      <h1>{settings.name}</h1>
+      <p class="hero-aside"><span>* Actually, this is a website.</span><span>But it reflects how I think, build and lead.</span></p>
+    </div>
     <p class="intro-copy">{settings.intro}</p>
     <div class="hero-actions">
       <a class="action-link" href={withBase('/contact/')}>Get in touch <span aria-hidden="true">→</span></a>
@@ -19,11 +22,14 @@ const featured = projects.filter((project) => project.featured).slice(0, 2);
   </section>
 
   <section class="content-section">
+    <div class="work-ribbon" aria-label="Areas of expertise">
+      <span>Strategy</span><span>Accessibility</span><span>Conversion</span><span>Performance</span><span>Analytics</span>
+    </div>
     <div class="section-heading">
       <h2>Selected projects</h2>
       <a class="action-link action-link--secondary" href={withBase('/projects/')}>All projects <span aria-hidden="true">→</span></a>
     </div>
-    {featured.length ? <div class="project-list">{featured.map((project, index) => <ProjectCard project={project} priority={index === 0} />)}</div> : <p class="empty-state">No featured projects yet.</p>}
+    {featured.length ? <div class="project-list">{featured.map((project, index) => <ProjectCard project={project} priority={index === 0} index={index} />)}</div> : <p class="empty-state">No featured projects yet.</p>}
   </section>
 
   <section class="content-section">

@@ -192,4 +192,14 @@ const current = Astro.url.pathname;
     motionPreference.addEventListener('change', (event) => {
       if (event.matches) revealTargets.forEach((target) => target.classList.add('is-visible'));
     });
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`);
+          card.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`);
+        });
+      });
+    }
 </script>

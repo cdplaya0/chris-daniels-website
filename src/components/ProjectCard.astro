@@ -2,9 +2,11 @@
 import ProjectGallery from './ProjectGallery.astro';
 import ProjectVideos from './ProjectVideos.astro';
 import { withBase } from '../lib/urls.js';
-const { project, priority = false } = Astro.props;
+const { project, priority = false, index = 0 } = Astro.props;
+const displayIndex = String(index + 1).padStart(2, '0');
 ---
 <article class="project-card" data-category={project.category || 'Other'}>
+  <span class="project-index" aria-hidden="true">{displayIndex}</span>
   {project.videos?.length ? (
     <ProjectVideos videos={project.videos} title={project.title} limit={1} />
   ) : (

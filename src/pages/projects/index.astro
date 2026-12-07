@@ -9,11 +9,14 @@ const categories = [...new Set(projects.map((project) => project.category || 'Ot
 <Layout settings={settings} title="Projects" description={`Projects by ${settings.name}.`}>
   <section class="page-intro"><h1>Projects</h1></section>
   <section class="content-section page-section">
+    <div class="work-ribbon" aria-label="Areas of expertise">
+      <span>Strategy</span><span>Accessibility</span><span>Conversion</span><span>Performance</span><span>Analytics</span>
+    </div>
     <div class="section-heading">
       <h2>All projects <span class="count">{projects.length}</span></h2>
       {categories.length > 1 && <label class="project-filter" hidden>Category <select id="category-filter"><option value="">All</option>{categories.map((category) => <option value={category}>{category}</option>)}</select></label>}
     </div>
-    {projects.length ? <div class="project-list">{projects.map((project, index) => <ProjectCard project={project} priority={index === 0} />)}</div> : <p class="empty-state">No projects yet.</p>}
+    {projects.length ? <div class="project-list">{projects.map((project, index) => <ProjectCard project={project} priority={index === 0} index={index} />)}</div> : <p class="empty-state">No projects yet.</p>}
     <p class="filter-result" aria-live="polite"></p>
   </section>
   <ContactCallout />
