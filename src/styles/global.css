@@ -120,33 +120,40 @@ a:focus-visible, button:focus-visible, select:focus-visible, .gallery-track:focu
   padding: clamp(56px, 8vw, 96px);
   border-radius: 18px;
   background:
-    linear-gradient(135deg, rgb(49 85 255 / 12%), transparent 48%),
-    #17181d;
+    radial-gradient(circle at 82% 18%, rgb(214 255 56 / 24%), transparent 17rem),
+    radial-gradient(circle at 96% 78%, rgb(49 85 255 / 58%), transparent 19rem),
+    radial-gradient(circle at 58% 110%, rgb(151 95 255 / 22%), transparent 22rem),
+    linear-gradient(135deg, #17181d 0%, #1a1d2c 100%);
   color: #f7f8fc;
   box-shadow: 18px 18px 0 #3155ff;
 }
 .home-intro::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  width: 280px;
-  height: 280px;
-  right: -70px;
-  top: -90px;
-  border: 38px solid rgb(214 255 56 / 86%);
+  z-index: 1;
+  width: 260px;
+  height: 260px;
+  right: -82px;
+  top: -54px;
+  border: 34px solid rgb(214 255 56 / 72%);
   border-radius: 50%;
-  opacity: .95;
+  filter: blur(.2px);
+  pointer-events: none;
 }
 .home-intro::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   width: 110px;
   height: 110px;
   right: 14%;
   bottom: -68px;
   background: #3155ff;
   transform: rotate(18deg);
+}
+.home-intro > *:not(.home-art) {
+  position: relative;
+  z-index: 2;
 }
 .home-intro .overline { color: var(--accent); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .home-intro .action-link--secondary {
