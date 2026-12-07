@@ -455,7 +455,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 }
 .about-title {
   position: relative;
-  min-height: 2.05em;
+  min-height: 2.25em;
 }
 .about-title-set {
   position: absolute;
@@ -474,8 +474,10 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 }
 .about-title-line {
   display: block;
-  height: .92em;
-  overflow: hidden;
+  min-height: 1em;
+  overflow: visible;
+  white-space: nowrap;
+  line-height: .82;
 }
 .about-title-line--offset {
   margin-left: clamp(12px, 5vw, 72px);
@@ -651,8 +653,8 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
     row-gap: 28px;
     padding: 48px 0 80px;
   }
-  .about-heading h1 { font-size: clamp(56px, 18vw, 92px); }
-  .about-heading h1 span:last-child { margin-left: 12vw; }
+  .about-heading h1 { font-size: clamp(42px, 11vw, 56px); line-height: .9; }
+  .about-title-line--offset { margin-left: 4vw; }
   .about-portrait { max-width: 460px; }
   .project-index { right: 10px; top: 10px; width: 38px; height: 38px; }
   .work-ribbon {

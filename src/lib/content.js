@@ -8,6 +8,10 @@ const sample = {
     about: 'I work at the intersection of marketing strategy and hands-on web delivery. My experience includes owning a major beverage brand website, improving technical and accessibility outcomes, and connecting website, campaign and CRM performance.',
     aboutTitles: [
       { line1: 'Digital', line2: 'Experience' },
+      { line1: 'Web', line2: 'Development' },
+      { line1: 'Marketing', line2: 'Automation' },
+      { line1: 'Email', line2: 'Development' },
+      { line1: 'Demand', line2: 'Generation' },
     ],
     links: [],
   },
