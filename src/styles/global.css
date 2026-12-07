@@ -99,6 +99,39 @@ a:focus-visible, button:focus-visible, select:focus-visible, .gallery-track:focu
 .main-nav { display: flex; flex-wrap: wrap; gap: 30px; color: var(--muted); font-size: 13px; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--text); }
 .main-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.text-roll {
+  display: inline-grid;
+  min-height: 1.5em;
+  align-items: center;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.text-roll__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.text-roll__ink {
+  display: inline-flex;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.text-roll__char {
+  display: grid;
+  grid-template-rows: 1.25em 1.25em;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--roll-index) * 18ms);
+}
+.text-roll__char > span { display: block; }
+.text-roll:hover .text-roll__char,
+.text-roll:focus-visible .text-roll__char,
+.text-roll[aria-current="page"] .text-roll__char {
+  transform: translateY(-1.25em);
+}
 
 .js .motion-reveal {
   opacity: 0;
@@ -177,6 +210,22 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   gap: 40px;
 }
 .hero-name-row h1 { min-width: 0; }
+.js .hero-name-row h1,
+.js .about-heading h1 {
+  animation: display-reveal 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes display-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
 .hero-asterisk {
   display: inline-block;
   margin-left: .08em;
@@ -203,8 +252,41 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 .back-link, .inline-link { text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 4px; }
 .back-link:hover, .inline-link:hover { text-decoration-color: currentColor; }
 .back-link { font-size: 13px; }
-.action-link { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; max-width: 100%; padding: 12px 18px; border: 1px solid var(--action); border-radius: 999px; background: var(--action); color: var(--action-text); font-size: 14px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.action-link {
+  --magnetic-x: 0px;
+  --magnetic-y: 0px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--action);
+  border-radius: 999px;
+  background: var(--action);
+  color: var(--action-text);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  transform: translate(var(--magnetic-x), var(--magnetic-y));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background 180ms ease;
+}
+.action-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 12%);
+  transform: translateX(-102%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.action-link > * { position: relative; z-index: 1; }
+.action-link > span[aria-hidden="true"] { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+.action-link:hover::before { transform: translateX(0); }
 .action-link:hover { border-color: var(--action-hover); background: var(--action-hover); }
+.action-link:hover > span[aria-hidden="true"] { transform: translateX(4px); }
 .action-link--secondary { border-color: var(--text); background: transparent; color: var(--text); }
 .action-link--secondary:hover { background: var(--text); border-color: var(--text); color: var(--secondary-hover-text); }
 .content-section { margin-bottom: 104px; }
@@ -465,6 +547,23 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   .project-card:hover .project-gallery,
   .project-card:hover .project-videos,
   .project-card:hover .project-content {
+    transform: none;
+  }
+  .text-roll__char,
+  .action-link,
+  .action-link::before,
+  .action-link > span[aria-hidden="true"],
+  .js .hero-name-row h1,
+  .js .about-heading h1 {
+    animation: none;
+    transition: none;
+  }
+  .text-roll:hover .text-roll__char,
+  .text-roll:focus-visible .text-roll__char,
+  .text-roll[aria-current="page"] .text-roll__char {
+    transform: none;
+  }
+  .action-link {
     transform: none;
   }
 }

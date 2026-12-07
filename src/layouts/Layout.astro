@@ -194,6 +194,31 @@ const current = Astro.url.pathname;
     });
 
     if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.action-link').forEach((cta) => {
+        cta.addEventListener('pointermove', (event) => {
+          if (motionPreference.matches) return;
+          const rect = cta.getBoundingClientRect();
+          const x = (event.clientX - rect.left - rect.width / 2) * 0.08;
+          const y = (event.clientY - rect.top - rect.height / 2) * 0.12;
+          cta.style.setProperty('--magnetic-x', `${x.toFixed(1)}px`);
+          cta.style.setProperty('--magnetic-y', `${y.toFixed(1)}px`);
+        });
+        cta.addEventListener('pointerleave', () => {
+          cta.style.setProperty('--magnetic-x', '0px');
+          cta.style.setProperty('--magnetic-y', '0px');
+        });
+      });
+
+      document.querySelectorAll('.main-nav a, .footer-links a').forEach((link) => {
+        const label = link.textContent?.trim();
+        if (!label) return;
+        link.classList.add('text-roll');
+        link.setAttribute('aria-label', label);
+        link.innerHTML = `<span class="text-roll__sr">${label}</span><span class="text-roll__ink" aria-hidden="true">${[...label].map((character, index) =>
+          `<span class="text-roll__char" style="--roll-index:${index}"><span>${character === ' ' ? '&nbsp;' : character}</span><span>${character === ' ' ? '&nbsp;' : character}</span></span>`
+        ).join('')}</span>`;
+      });
+
       document.querySelectorAll('.project-card').forEach((card) => {
         card.addEventListener('pointermove', (event) => {
           const rect = card.getBoundingClientRect();
