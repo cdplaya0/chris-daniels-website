@@ -294,6 +294,42 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
 .case-header { padding: 85px 0 60px; }
 .case-header .overline { margin-bottom: 20px; }
 .case-summary { max-width: 680px; margin-top: 25px; color: var(--muted); font-size: 19px; line-height: 1.6; }
+.project-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.project-metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 8px 8px 0 var(--action);
+}
+.project-metric dd {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(46px, 7vw, 82px);
+  font-weight: 850;
+  letter-spacing: -.07em;
+  line-height: .9;
+  overflow-wrap: anywhere;
+  order: 1;
+}
+.project-metric dt {
+  margin-top: 14px;
+  color: var(--copy);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  order: 2;
+}
+.case-image + .project-metrics { margin-top: 32px; }
 .case-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding-top: 50px; border-top: 1px solid var(--line); }
 .case-image + .case-body { margin-top: 50px; }
 .case-details > div { margin-bottom: 26px; }
@@ -326,6 +362,10 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   }
 }
 
+@media (max-width: 380px) {
+  .project-metrics { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 600px) {
   .site-shell { width: calc(100% - 40px); }
   .site-header { align-items: flex-start; flex-direction: column; gap: 20px; padding: 24px 0; }
@@ -349,6 +389,9 @@ h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 850; letter-spacing: -.065e
   .about-photo { max-width: 300px; }
   .split-content { min-height: 200px; }
   .case-header { padding: 65px 0 45px; }
+  .project-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-metric { padding: 22px 16px 18px; box-shadow: 5px 5px 0 var(--action); }
+  .project-metric dd { font-size: clamp(38px, 14vw, 62px); }
   .case-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
   .footer-bottom { flex-direction: column; }
 }

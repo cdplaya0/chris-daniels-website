@@ -108,6 +108,7 @@ export async function getContent() {
     "projects": *[_type == "project" && defined(slug.current)] | order(coalesce(order, 9999) asc, _createdAt desc) {
       title, "slug": slug.current, summary, category, year, role, technologies, order,
       videos[] { title, url },
+      metrics[] { value, label },
       "cover": image { "url": asset->url, alt, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height },
       "gallery": images[] { "url": asset->url, alt, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height },
       problem, approach, outcome, links, featured

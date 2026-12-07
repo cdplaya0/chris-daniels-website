@@ -11,6 +11,7 @@ export async function GET() {
     ];
     if (project.role) details.push(`  Role: ${project.role}`);
     if (project.technologies?.length) details.push(`  Skills: ${project.technologies.join(', ')}`);
+    if (project.metrics?.length) details.push(`  Key metrics: ${project.metrics.map((metric) => `${metric.value} ${metric.label}`).join('; ')}`);
     if (project.outcome) details.push(`  Outcome: ${project.outcome}`);
     return details.join('\n');
   }).join('\n');

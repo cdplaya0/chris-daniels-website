@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 }
 const { project, settings } = Astro.props;
 const links = (project.links || []).filter((link) => safeUrl(link.url));
+const metrics = (project.metrics || []).filter((metric) => metric.value && metric.label);
 const projectUrl = `https://cdplaya0.github.io${withBase(`/projects/${encodeURIComponent(project.slug)}/`)}`;
 const structuredData = {
   '@type': 'CreativeWork',
@@ -34,6 +35,16 @@ const structuredData = {
       <div class="case-image"><ProjectVideos videos={project.videos} title={project.title} /></div>
     ) : project.images?.length > 0 && (
       <div class="case-image"><ProjectGallery images={project.images} title={project.title} priority /></div>
+    )}
+    {metrics.length > 0 && (
+      <dl class="project-metrics" aria-label="Key project metrics">
+        {metrics.map((metric) => (
+          <div class="project-metric">
+            <dt>{metric.label}</dt>
+            <dd>{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
     )}
     <div class="case-body">
       <aside class="case-details">

@@ -82,6 +82,38 @@ const project = defineType({
         preview: { select: { title: 'title', subtitle: 'url' } },
       }],
     }),
+    defineField({
+      name: 'metrics',
+      title: 'Highlighted metrics',
+      type: 'array',
+      description: 'Optional large-format project results, such as 160% Improvement in ROI.',
+      validation: (rule) => rule.max(6),
+      of: [{
+        type: 'object',
+        name: 'projectMetric',
+        title: 'Project metric',
+        fields: [
+          defineField({
+            name: 'value',
+            title: 'Large metric value',
+            type: 'string',
+            validation: (rule) => rule.required().max(24),
+            description: 'Examples: 160%, 14K, 98%, 2.2M',
+          }),
+          defineField({
+            name: 'label',
+            title: 'Metric description',
+            type: 'string',
+            validation: (rule) => rule.required().max(80),
+            description: 'Examples: Improvement in ROI, Subscribers, Page views',
+          }),
+        ],
+        preview: {
+          select: { value: 'value', label: 'label' },
+          prepare: ({ value, label }) => ({ title: value, subtitle: label }),
+        },
+      }],
+    }),
     defineField({ name: 'problem', title: 'The challenge', type: 'text', rows: 5 }),
     defineField({ name: 'approach', type: 'text', rows: 5 }),
     defineField({ name: 'outcome', type: 'text', rows: 5 }),
