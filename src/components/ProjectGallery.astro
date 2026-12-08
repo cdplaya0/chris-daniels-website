@@ -8,7 +8,7 @@ const eagerGallery = images.every((image) => image.url?.includes('/images/finger
 {images.length > 0 ? (
   <div class="project-gallery" role="group" aria-label={`${title} images`}>
     <div class="gallery-stage">
-      <div class="gallery-track" role="group" tabindex={images.length > 1 ? '0' : undefined} aria-label={`${title} image gallery`} style={images[0].width && images[0].height ? `--gallery-ratio: ${images[0].width} / ${images[0].height}` : undefined}>
+      <div class="gallery-track" role="group" tabindex={images.length > 1 ? '0' : undefined} aria-label={`${title} image gallery`} style="--gallery-ratio: 16 / 9">
         {images.map((image, index) => {
           const responsive = responsiveImage(image);
           return <img src={responsive.src} srcset={responsive.srcset} sizes={responsive.srcset ? sizes : undefined} data-ribbon-src={ribbonImages[index] ? withBase(ribbonImages[index]) : ''} alt={image.alt || ''} width={image.width} height={image.height} loading={eagerGallery || (priority && index === 0) ? 'eager' : 'lazy'} fetchpriority={priority && index === 0 ? 'high' : undefined} />;

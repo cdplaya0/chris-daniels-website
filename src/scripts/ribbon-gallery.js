@@ -84,9 +84,6 @@ export function enhanceRibbonGallery(gallery) {
       slide.setAttribute('aria-hidden', String(imageIndex !== current));
     });
     const slide = slides[current];
-    const width = Number(slide.getAttribute('width')) || slide.naturalWidth;
-    const height = Number(slide.getAttribute('height')) || slide.naturalHeight;
-    if (width && height) track.style.setProperty('--gallery-ratio', `${width} / ${height}`);
     if (announce) announcement.textContent = `Image ${current + 1} of ${slides.length}: ${slide.alt}`;
   };
 
